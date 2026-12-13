@@ -69,6 +69,15 @@ def compute_covariance(X: np.ndarray, assume_centered: bool = True) -> np.ndarra
     return 0.5 * (S + S.T)
 
 
+def sample_covariance(X: np.ndarray, assume_centered: bool = True) -> np.ndarray:
+    """
+    Compute the sample covariance matrix S = (1/n) X^T X.
+
+    Alias of compute_covariance matching Complete_Implementation_Guide.md.
+    """
+    return compute_covariance(X, assume_centered=assume_centered)
+
+
 def is_symmetric(A: np.ndarray, tol: float = 1e-8) -> bool:
     """
     Check if a square matrix is numerically symmetric.
@@ -113,6 +122,35 @@ def is_pd(A: np.ndarray, tol: float = 1e-8) -> bool:
     if not is_symmetric(A, tol=1e-6):
         return False
     return min_eigenvalue(A) > tol
+
+
+def is_positive_definite(Theta: np.ndarray, tol: float = 1e-10) -> bool:
+    """
+    Check if precision matrix Theta is symmetric and strictly positive definite.
+    """
+    return is_pd(Theta, tol=tol)
+
+
+def project_to_pd_cone(Theta: np.ndarray, min_eig: float = 1e-6) -> np.ndarray:
+    """
+    Project a symmetric matrix onto the positive-definite cone by clipping
+    eigenvalues below min_eig and reconstructing.
+    """
+    A = make_symmetric(np.asarray(Theta, dtype=np.float64))
+    eigvals, eigvecs = np.linalg.eigh(A)
+    if np.min(eigvals) >= min_eig:
+        return A
+    eigvals_clipped = np.maximum(eigvals, min_eig)
+    A_pd = (eigvecs * eigvals_clipped) @ eigvecs.T
+    return make_symmetric(A_pd)
+
+
+def matrix_change(A: np.ndarray, B: np.ndarray) -> float:
+    """
+    Compute relative Frobenius-norm change ||A - B||_F / (||A||_F + 1e-12)
+    for convergence and sensitivity checks.
+    """
+    return float(np.linalg.norm(A - B) / (np.linalg.norm(A) + 1e-12))
 
 
 def matrix_logdet(A: np.ndarray) -> float:
