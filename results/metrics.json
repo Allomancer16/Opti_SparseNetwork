@@ -1,0 +1,89 @@
+{
+  "dataset": {
+    "n_samples": 801,
+    "n_genes": 750,
+    "min_variance_selected": 7.474395745524951,
+    "max_variance_selected": 44.70796426808468
+  },
+  "easy": {
+    "lambda": 0.8,
+    "lambda_grid": [
+      0.8,
+      0.85,
+      0.9
+    ],
+    "objective_value": -1351.6918025156813,
+    "objective_value_offdiag": -744.0219121055416,
+    "n_nonzero_edges": 1982,
+    "total_possible_edges": 280875,
+    "sparsity_percent": 99.294,
+    "theta_min_eigenvalue": 0.20890105474879467,
+    "theta_max_eigenvalue": 1.3392776411843406,
+    "condition_number": 6.411062130800793,
+    "is_positive_definite": true,
+    "is_symmetric": true,
+    "kkt_relative_residual": 5.807880580219723e-07,
+    "solve_time_seconds": 22.2146
+  },
+  "hard": {
+    "nu": 4.0,
+    "groups_source": "coexpression",
+    "n_groups": 20,
+    "n_active_groups": 6,
+    "base_lambda": 0.04,
+    "l1_reg": 0.76,
+    "lambda_g": {
+      "cluster_0": 0.2,
+      "cluster_1": 0.3098,
+      "cluster_2": 0.2154,
+      "cluster_3": 0.2154,
+      "cluster_4": 0.3709,
+      "cluster_5": 0.1744,
+      "cluster_6": 0.3124,
+      "cluster_7": 0.2298,
+      "cluster_8": 0.2683,
+      "cluster_9": 0.2828,
+      "cluster_10": 0.1265,
+      "cluster_11": 0.2078,
+      "cluster_12": 0.196,
+      "cluster_13": 0.2332,
+      "cluster_14": 0.2078,
+      "cluster_15": 0.3098,
+      "cluster_16": 0.2433,
+      "cluster_17": 0.2263,
+      "cluster_18": 0.1918,
+      "cluster_19": 0.2498
+    },
+    "objective_value": -1565253.3292871993,
+    "n_nonzero_edges": 826,
+    "total_possible_edges": 280875,
+    "sparsity_percent": 99.706,
+    "theta_min_eigenvalue": 0.21546425875437122,
+    "theta_max_eigenvalue": 1.686971012339929,
+    "condition_number": 7.829470289376728,
+    "is_positive_definite": true,
+    "is_symmetric": true,
+    "outer_iterations_to_converge": 4,
+    "objective_monotonic_nondecreasing": true,
+    "solve_time_seconds": 25.4526
+  },
+  "comparison": {
+    "edge_jaccard_overlap": 0.1379,
+    "shared_edges": 340,
+    "edges_only_in_easy": 1640,
+    "edges_only_in_hard": 486,
+    "outlier_sensitivity_easy": 0.1178,
+    "outlier_sensitivity_hard": 0.0135,
+    "robustness_gain_ratio": 8.7,
+    "synthetic_outlier_weight_u": 0.0124,
+    "median_patient_weight_u": 1.1375,
+    "figures": {
+      "network_easy": "results/figures/network_easy.png",
+      "network_hard": "results/figures/network_hard.png",
+      "outlier_sensitivity": "results/figures/outlier_sensitivity.png",
+      "convergence_hard": "results/figures/convergence_hard.png",
+      "weights_vs_tumor_type": "results/figures/weights_vs_tumor_type.png"
+    }
+  },
+  "total_pipeline_seconds": 98.95
+}
